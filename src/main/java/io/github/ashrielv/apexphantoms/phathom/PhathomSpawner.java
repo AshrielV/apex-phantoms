@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 
-/** Vanilla's phantom spawner for players who are underground. The timer, the odds, the insomnia and the group size are the same. */
+/** Vanilla's phantom spawner for players who are underground. The timer, the hours, the odds, the insomnia and the group size are the same. */
 public final class PhathomSpawner implements CustomSpawner {
     private static final int INSOMNIA = 72000;
     private static final int NEAREST = 12;
@@ -64,8 +64,8 @@ public final class PhathomSpawner implements CustomSpawner {
         int awake = Mth.clamp(player.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)), 1, Integer.MAX_VALUE);
         if (!certain && random.nextInt(awake) < INSOMNIA) return 0;
 
-        int here = level.getEntitiesOfClass(Phathom.class, player.getBoundingBox().inflate(CROWD_RANGE)).size();
-        int count = Math.min(event.getPhantomsToSpawn(), Config.mostPhathoms() - here);
+        int count = event.getPhantomsToSpawn(), most = Config.mostPhathoms();
+        if (most > 0) count = Math.min(count, most - level.getEntitiesOfClass(Phathom.class, player.getBoundingBox().inflate(CROWD_RANGE)).size());
         if (count <= 0) return 0;
         BlockPos place = findPlace(level, player);
         if (place == null) return 0;

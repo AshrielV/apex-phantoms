@@ -38,7 +38,7 @@ In the last few blocks of a dive it is too fast to turn with you, so sidesteppin
 
 ![A phathom on the floor, shrieking from a wall, hanging on a wall and under a ceiling](docs/phathom.png)
 
-Phathoms stand in for phantoms when you are underground: no daylight, and at least 16 blocks below the surface. They come for the same reason, too many nights without sleep, with the same odds and in the same numbers. They have a phantom's health, damage and drops, and their damage scales with difficulty the same way. They appear in the dark, out of sight, and always in a cave that connects to where you are. Since caves are always dark, they do not wait for the night.
+Phathoms stand in for phantoms when you are underground: no daylight, and at least 16 blocks below the surface. They follow vanilla's rules for phantoms: three days without sleep, at night or in a thunderstorm, with the same odds and in the same numbers, and never while `doInsomnia` is off. They have a phantom's health, damage and drops, and their damage scales with difficulty the same way. They appear in the dark, out of sight, and always in a cave that connects to where you are.
 
 - **They leap.** Up to 26 blocks at a time, from floor to wall to ceiling, and they hang on wherever they land.
 - **They stalk.** At first a phathom keeps to the walls above you and only watches, for up to 35 seconds. Look straight at it for a moment, or hit it, and the hunt is on.
@@ -64,10 +64,21 @@ Cats keep phathoms from attacking, daylight burns them, and there is a spawn egg
 | `maxGlideSpeed` | 80 | The fastest a phantom can fly, in blocks per second. An elytra with rockets reaches about 33 |
 | `closingSpeed` | 3 | How much faster than a flying player they fly, in blocks per second |
 | `strikeDistance` | 10 | How close they get to a flying player before the strike |
+| `insomniaDimensions` | none | More dimensions where phantoms and phathoms come for the sleepless, see below |
 | `phathoms` | true | Whether phathoms come for the sleepless underground |
-| `phathomsOnlyAtNight` | false | Whether they wait for the night, like phantoms |
+| `phathomsOnlyAtNight` | true | Whether they wait for the night, like phantoms. Turn it off and they come at any time |
 | `phathomDepth` | 16 | How many blocks below the surface you have to be |
-| `mostPhathoms` | 4 | No more come while there are this many around you |
+| `mostPhathoms` | 0 | No more come while there are this many around you. 0 means no limit, like phantoms |
+
+### Other dimensions
+
+Vanilla sends phantoms to the overworld only, and so does this mod. To bring them to another dimension, such as one that a mod adds, name it:
+
+```toml
+insomniaDimensions = ["some_mod:some_dimension", "another_mod:*"]
+```
+
+`another_mod:*` stands for all of a mod's dimensions and `*` for every dimension there is. Phantoms come above ground and phathoms below, by the same rules as in the overworld. One of vanilla's rules can matter here: phantoms only come to players under the open sky at height 63 or above, whatever the dimension's own sea level is. Dimensions without a sky have no night to wait for, so there they come at any time. Changes count at once, without a restart.
 
 ## Building
 

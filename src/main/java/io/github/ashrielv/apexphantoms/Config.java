@@ -1,10 +1,16 @@
 package io.github.ashrielv.apexphantoms;
 
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.ModConfigSpec;
+
+import java.util.List;
 
 /** Read by the server only. Speeds are in blocks per second here and in blocks per tick everywhere else. */
 public final class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    private static final String ALL = "*";
 
     private static final ModConfigSpec.DoubleValue CIRCLE_HEIGHT = BUILDER
             .comment("How many blocks above a player phantoms circle.")
@@ -31,22 +37,41 @@ public final class Config {
             .comment("How close a phantom gets to a flying player before it boosts to strike.")
             .defineInRange("strikeDistance", 10.0, 3.0, 32.0);
 
+    private static final ModConfigSpec.ConfigValue<List<? extends String>> INSOMNIA_DIMENSIONS = BUILDER
+            .comment("More dimensions where phantoms, and phathoms underground, come for players who have not slept. Without this it is only the overworld.",
+                    "Write \"some_mod:some_dimension\" for one dimension, \"some_mod:*\" for all of a mod's, or \"*\" for every dimension there is.",
+                    "Vanilla's rules still count: where there is a sky they wait for the night, and where there is none, like in the nether, they come at any time.")
+            .defineListAllowEmpty("insomniaDimensions", List.of(), () -> "some_mod:some_dimension", Config::namesDimensions);
+
     private static final ModConfigSpec.BooleanValue PHATHOMS = BUILDER
             .comment("Whether phathoms come for sleepless players who are underground.")
             .define("phathoms", true);
     private static final ModConfigSpec.BooleanValue PHATHOMS_ONLY_AT_NIGHT = BUILDER
-            .comment("Whether they only come at night, like phantoms. Caves are always dark, so by default they do not care.")
-            .define("phathomsOnlyAtNight", false);
+            .comment("Whether they only come at night, like phantoms. Turn this off and they come at any time, since caves are always dark.")
+            .define("phathomsOnlyAtNight", true);
     private static final ModConfigSpec.IntValue PHATHOM_DEPTH = BUILDER
             .comment("How many blocks below the surface a player has to be for phathoms to come.")
             .defineInRange("phathomDepth", 16, 1, 256);
     private static final ModConfigSpec.IntValue MOST_PHATHOMS = BUILDER
-            .comment("No more phathoms come while there are this many around a player.")
-            .defineInRange("mostPhathoms", 4, 1, 32);
+            .comment("No more phathoms come while there are this many around a player. 0 means no limit, like phantoms.")
+            .defineInRange("mostPhathoms", 0, 0, 64);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private Config() {
+    }
+
+    private static boolean namesDimensions(Object entry) {
+        return entry instanceof String name && (name.equals(ALL) || ResourceLocation.tryParse(name.endsWith(":" + ALL) ? name.replace(ALL, "all") : name) != null);
+    }
+
+    /** Whether the config brings phantoms to a dimension that does not have them by itself. */
+    public static boolean insomniaIn(ResourceKey<Level> dimension) {
+        ResourceLocation id = dimension.location();
+        for (String name : INSOMNIA_DIMENSIONS.get()) {
+            if (name.equals(ALL) || name.equals(id.getNamespace() + ":" + ALL) || id.equals(ResourceLocation.tryParse(name))) return true;
+        }
+        return false;
     }
 
     public static double circleHeight() {
@@ -93,6 +118,7 @@ public final class Config {
         return PHATHOM_DEPTH.get();
     }
 
+    /** 0 for no limit. */
     public static int mostPhathoms() {
         return MOST_PHATHOMS.get();
     }

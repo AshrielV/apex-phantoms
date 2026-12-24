@@ -26,12 +26,15 @@
   "subtitles.apex_phantoms.entity.phathom.hurt": "Phathom hurts",
   "subtitles.apex_phantoms.entity.phathom.death": "Phathom dies",
   "subtitles.apex_phantoms.entity.phathom.leap": "Phathom leaps",
+  "apex_phantoms.configuration.insomniaDimensions": "More dimensions with insomnia",
+  "apex_phantoms.configuration.insomniaDimensions.button": "Edit",
+  "apex_phantoms.configuration.insomniaDimensions.tooltip": "Where phantoms, and phathoms underground, come for players who have not slept, besides the overworld. Write some_mod:some_dimension, some_mod:* for all of a mod's dimensions, or * for every dimension.",
   "apex_phantoms.configuration.phathoms": "Phathoms",
   "apex_phantoms.configuration.phathoms.tooltip": "Whether phathoms come for sleepless players who are underground.",
   "apex_phantoms.configuration.phathomsOnlyAtNight": "Phathoms only at night",
-  "apex_phantoms.configuration.phathomsOnlyAtNight.tooltip": "Whether they only come at night, like phantoms. Caves are always dark, so by default they do not care.",
+  "apex_phantoms.configuration.phathomsOnlyAtNight.tooltip": "Whether they only come at night, like phantoms. Turn this off and they come at any time.",
   "apex_phantoms.configuration.phathomDepth": "Phathom depth",
   "apex_phantoms.configuration.phathomDepth.tooltip": "How many blocks below the surface a player has to be for phathoms to come.",
   "apex_phantoms.configuration.mostPhathoms": "Most phathoms",
-  "apex_phantoms.configuration.mostPhathoms.tooltip": "No more phathoms come while there are this many around a player."
+  "apex_phantoms.configuration.mostPhathoms.tooltip": "No more phathoms come while there are this many around a player. 0 means no limit, like phantoms."
 }

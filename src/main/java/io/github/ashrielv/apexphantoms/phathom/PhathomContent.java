@@ -11,14 +11,12 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.PhantomSpawner;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
-import net.neoforged.neoforge.event.level.ModifyCustomSpawnersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -53,9 +51,6 @@ public final class PhathomContent {
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) event.accept(SPAWN_EGG);
         });
-        // Wherever phantoms come for the sleepless, phathoms do.
-        NeoForge.EVENT_BUS.addListener((ModifyCustomSpawnersEvent event) -> {
-            if (event.getCustomSpawners().stream().anyMatch(PhantomSpawner.class::isInstance)) event.addCustomSpawner(new PhathomSpawner());
-        });
+        InsomniaSpawner.register(NeoForge.EVENT_BUS);
     }
 }
