@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /** Who comes for the sleepless, when, and in which dimensions. The other world is an overworld that the test data adds. */
-@GameTestHolder("apex_phantoms_phathom")
+@GameTestHolder("apex_phantoms_rules")
 @PrefixGameTestTemplate(false)
 public final class InsomniaTests {
     private static final ResourceKey<Level> OTHERWORLD = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("apex_phantoms_devtest:otherworld"));
@@ -71,9 +71,13 @@ public final class InsomniaTests {
     /** Ticks fly by here, and the light engine works on its own thread. This lets it finish with a new cave. */
     private static void darken(GameTestHelper helper, ServerLevel level, Vec3 cave) {
         BlockPos middle = BlockPos.containing(cave);
+        darken(helper, level, middle.offset(-14, 1, -14), middle.offset(14, 3, 14));
+    }
+
+    private static void darken(GameTestHelper helper, ServerLevel level, BlockPos from, BlockPos to) {
         for (int i = 0; i < 400; i++) {
             boolean dark = true;
-            for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-14, 1, -14), middle.offset(14, 3, 14))) dark &= level.getBrightness(LightLayer.SKY, pos) == 0;
+            for (BlockPos pos : BlockPos.betweenClosed(from, to)) dark &= level.getBrightness(LightLayer.SKY, pos) == 0 && level.getBrightness(LightLayer.BLOCK, pos) == 0;
             if (dark) return;
             level.getChunkSource().getLightEngine().tryScheduleUpdate();
             try {
@@ -195,6 +199,8 @@ public final class InsomniaTests {
                     boolean open = x >= 0 && x <= 40 && y >= 0 && y < 3 && Math.abs(z) < 2;
                     nether.setBlock(pos, (open ? Blocks.AIR : Blocks.NETHERRACK).defaultBlockState(), 2);
                 }
+                // Lava that was here before leaves its light behind for a moment.
+                darken(helper, nether, end.offset(0, 0, -1), end.offset(40, 2, 1));
                 player.teleportTo(nether, cave.x, 40, cave.z, 0, 0);
                 dimensions();
                 expect(helper, "nether, not in the config", wait(nether), false, false);

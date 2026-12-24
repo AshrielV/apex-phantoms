@@ -64,6 +64,7 @@ final class PhathomShots {
         if (!HUNTING && !"phathomPoses".equals(System.getProperty("apex_phantoms.shots"))) return false;
         PhathomShots shots = new PhathomShots();
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> shots.tick());
+        Heard.listen();
         return true;
     }
 
@@ -215,6 +216,7 @@ final class PhathomShots {
     }
 
     private void finish() {
+        Heard.report();
         Tests.LOG.info("CLIENT DONE shots {}, smooth camera setting still {}", this.shots, MC.options.smoothCamera);
         MC.stop();
     }

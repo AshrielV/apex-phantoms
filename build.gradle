@@ -30,8 +30,8 @@ neoForge {
         configureEach {
             loadedMods = [mods.apex_phantoms]
         }
-        // ./gradlew runGroundTests runAirTests runPhathomTests: checks behavior on test servers side by side, then exits.
-        ['ground', 'air', 'phathom'].each { group ->
+        // ./gradlew runGroundTests runAirTests runPhathomTests runRulesTests: checks behavior on test servers side by side, then exits.
+        ['ground', 'air', 'phathom', 'rules'].each { group ->
             create("${group}Tests") {
                 type = 'gameTestServer'
                 loadedMods = [mods.apex_phantoms, mods.apex_phantoms_devtest]

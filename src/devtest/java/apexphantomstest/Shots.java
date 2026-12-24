@@ -49,6 +49,7 @@ public final class Shots {
         if (PhathomShots.start() || !"shots".equals(System.getProperty("apex_phantoms.shots"))) return;
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> this.tick());
         NeoForge.EVENT_BUS.addListener(this::aimCamera);
+        Heard.listen();
     }
 
     private void command(String command) {
@@ -86,6 +87,7 @@ public final class Shots {
         else this.stand();
         this.log();
         if (this.tick >= END) {
+            Heard.report();
             Tests.LOG.info("CLIENT DONE cuts {} reopened {} shots {}", this.cuts, this.reopened, this.shots);
             MC.stop();
         }

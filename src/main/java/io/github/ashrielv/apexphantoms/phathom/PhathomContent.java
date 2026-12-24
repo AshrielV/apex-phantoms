@@ -2,7 +2,9 @@ package io.github.ashrielv.apexphantoms.phathom;
 
 import io.github.ashrielv.apexphantoms.ApexPhantoms;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -30,11 +32,13 @@ public final class PhathomContent {
 
     public static final DeferredHolder<EntityType<?>, EntityType<Phathom>> PHATHOM = ENTITIES.register("phathom", () -> EntityType.Builder.of(Phathom::new, MobCategory.MONSTER)
             .sized(0.9F, 0.9F).eyeHeight(0.6F).clientTrackingRange(8).updateInterval(1).build(ApexPhantoms.ID + ":phathom"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SonicShriek>> SHRIEK = ENTITIES.register("sonic_shriek", () -> EntityType.Builder.<SonicShriek>of(SonicShriek::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(1).fireImmune().noSave().build(ApexPhantoms.ID + ":sonic_shriek"));
+    public static final ResourceKey<DamageType> SHRIEK_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, ApexPhantoms.id("shriek"));
     public static final DeferredHolder<MobEffect, MobEffect> WOOZY = EFFECTS.register("woozy", WoozyEffect::new);
     public static final DeferredHolder<SoundEvent, SoundEvent> SHRIEK_SOUND = SOUNDS.register("entity.phathom.shriek", SoundEvent::createVariableRangeEvent);
     public static final DeferredHolder<SoundEvent, SoundEvent> HURT_SOUND = SOUNDS.register("entity.phathom.hurt", SoundEvent::createVariableRangeEvent);
     public static final DeferredHolder<SoundEvent, SoundEvent> DEATH_SOUND = SOUNDS.register("entity.phathom.death", SoundEvent::createVariableRangeEvent);
-    public static final DeferredHolder<SoundEvent, SoundEvent> LEAP_SOUND = SOUNDS.register("entity.phathom.leap", SoundEvent::createVariableRangeEvent);
     private static final DeferredItem<Item> SPAWN_EGG = ITEMS.register("phathom_spawn_egg", () -> new DeferredSpawnEggItem(PHATHOM, 0xB5A993, 0x43518A, new Item.Properties()));
 
     private PhathomContent() {
@@ -52,5 +56,6 @@ public final class PhathomContent {
             if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) event.accept(SPAWN_EGG);
         });
         InsomniaSpawner.register(NeoForge.EVENT_BUS);
+        SonicShriek.register(NeoForge.EVENT_BUS);
     }
 }

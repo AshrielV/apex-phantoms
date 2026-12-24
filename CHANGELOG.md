@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Phantoms and phathoms are silent unless they shriek, bite, get hurt or die. The screeches on a phathom's leaps and swipes are gone, and so are its footsteps and all wing flaps.
+- A phathom's shriek is now a projectile that hits for no damage. Shields block it, and mods that parry projectiles, such as Parry It!, can send it back. Blocked or parried, it does not make you woozy.
+- Phathoms stand still while they shriek. On the ground they used to keep sliding sideways, which threw off their aim.
+
 ## 1.0.0
 
 First version for NeoForge 1.21.1.

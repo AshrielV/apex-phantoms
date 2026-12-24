@@ -239,9 +239,9 @@ public final class Phathom extends Monster {
         return PhathomContent.DEATH_SOUND.get();
     }
 
+    /** It makes no noise until it shrieks, bites or is hurt. */
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        this.playSound(SoundEvents.SPIDER_STEP, 0.12F, 1.2F);
     }
 
     @Override

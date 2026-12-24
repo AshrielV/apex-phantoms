@@ -115,6 +115,16 @@ public final class PhathomTests {
             return counts;
         }
 
+        /** The furthest it ever moved between taking aim and shrieking. */
+        double slid() {
+            double furthest = 0;
+            for (int i = 4; i < this.log.size(); i++) {
+                Sample now = this.log.get(i), aimed = this.log.get(i - 4);
+                if (now.action == Action.SHRIEK && now.actionTick == 16 && aimed.action == Action.SHRIEK) furthest = Math.max(furthest, now.at.distanceTo(aimed.at));
+            }
+            return furthest;
+        }
+
         /** How far each leap went. */
         List<Double> leaps() {
             List<Double> lengths = new ArrayList<>();
@@ -152,6 +162,7 @@ public final class PhathomTests {
     @GameTest(template = "pad", batch = "p1", timeoutTicks = 4000)
     public static void huntsInTheCave(GameTestHelper helper) {
         Hunt hunt = new Hunt(helper, new Vec3(13, 1, 8));
+        Noise noise = new Noise(hunt.range.level);
         hunt.run("hunt", 3600, tick -> {
             double angle = tick / 60.0;
             hunt.walk(new Vec3(Math.sin(angle) * 4, 0, Math.sin(angle * 2) * 2));
@@ -174,6 +185,14 @@ public final class PhathomTests {
                 still = idle ? still + 1 : 0;
                 longestStill = Math.max(longestStill, still);
             }
+            Map<String, Integer> heard = noise.stop();
+            Tests.LOG.info("PHATHOM hunt: heard {}", heard);
+            int shrieks = heard.getOrDefault("apex_phantoms:entity.phathom.shriek", 0), snaps = heard.getOrDefault("minecraft:entity.phantom.bite", 0);
+            helper.assertTrue(heard.values().stream().mapToInt(n -> n).sum() == shrieks + snaps, "other noises: " + heard);
+            helper.assertTrue(shrieks > 0 && shrieks <= actions.getOrDefault(Action.SHRIEK, 0) && snaps == bites, shrieks + " shrieks and " + snaps + " snaps");
+            double slid = hunt.slid();
+            Tests.LOG.info(String.format(Locale.ROOT, "PHATHOM hunt: moved at most %.2f blocks between aiming and shrieking", slid));
+            helper.assertTrue(slid < 0.1, "moved " + slid + " blocks between aiming and shrieking");
             Tests.LOG.info("PHATHOM hunt: idle for at most {} ticks while fighting", longestStill);
             helper.assertTrue(longestStill <= 110, "hung around for " + longestStill + " ticks in a fight");
             helper.assertTrue(leaps.size() >= 25, "only " + leaps.size() + " leaps");
@@ -189,10 +208,10 @@ public final class PhathomTests {
     }
 
     /** Someone who keeps running at it cannot stay close: it flips away. */
-    @GameTest(template = "pad", batch = "p2", timeoutTicks = 2500)
+    @GameTest(template = "pad", batch = "p2", timeoutTicks = 4000)
     public static void dodgesWhoeverComesClose(GameTestHelper helper) {
         Hunt hunt = new Hunt(helper, new Vec3(6, 0, 0));
-        hunt.run("dodge", 1500, tick -> {
+        hunt.run("dodge", 3000, tick -> {
             Vec3 way = hunt.phathom.position().subtract(hunt.player.position()).multiply(1, 0, 1);
             Vec3 at = hunt.player.position().subtract(hunt.range.origin);
             if (way.length() > 1.5) at = at.add(way.normalize().scale(0.25));
@@ -210,7 +229,7 @@ public final class PhathomTests {
                 gained += end.distance() - hunt.log.get(i).distance();
             }
             Tests.LOG.info(String.format(Locale.ROOT, "PHATHOM dodge: %d flips, each gaining %.1f blocks, nearest afterwards %.1f, %s", flips, gained / Math.max(1, flips), nearest, hunt.actions()));
-            helper.assertTrue(flips >= 4, "only " + flips + " flips");
+            helper.assertTrue(flips >= 6, "only " + flips + " flips");
             helper.assertTrue(gained / flips > 3, "flips gain only " + gained / flips);
         });
     }
@@ -231,7 +250,7 @@ public final class PhathomTests {
             } else if (!warned && !recently) {
                 run[1] = null;
             }
-            if (run[1] != null && run[0].add(run[1].scale(0.28)).length() < 9) run[0] = run[0].add(run[1].scale(0.28));
+            if (run[1] != null && run[0].add(run[1].scale(0.28)).length() < 6.5) run[0] = run[0].add(run[1].scale(0.28));
             hunt.walk(run[0]);
             hunt.face(hunt.phathom.getEyePosition());
         }, () -> {

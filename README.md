@@ -13,7 +13,7 @@ It changes the vanilla phantom instead of replacing it, so spawning, drops, heal
 - Phantoms use the elytra glide formula with less drag. Diving gains speed and climbing costs it.
 - The model has no rotation limits. It rolls into turns, flips over into steep dives and pulls out of them, with wings that beat, glide, tuck and twist to match.
 - **Shrieking is a boost.** It is the only time a phantom shrieks, and the only way it can gain speed in a hurry. Each shriek leaves a trail of the warden's sonic rings, facing along the flight path. The stronger the boost, the more rings.
-- Flapping keeps a phantom in the air but never makes it fast.
+- Flapping keeps a phantom in the air but never makes it fast. It makes no sound, and neither does anything else a phantom does besides shrieking, biting and getting hurt.
 
 ## On the ground
 
@@ -45,6 +45,8 @@ Phathoms stand in for phantoms when you are underground: no daylight, and at lea
 - **They fight like it is a dance.** They circle just out of reach, rush in to claw at you, or crouch and pounce from a wall. A pounce goes where you were heading, so change direction.
 - **They dodge.** Come too close and they flip over backwards, out of reach.
 - **They shriek at you.** It uses the phantom's voice, but it is an attack: a line of sonic rings that does no damage and leaves you **Woozy**. It goes still for a moment first, and that is your cue: standing around or strolling on usually gets you hit, a sprint to the side usually saves you. Walls stop it.
+- **You can block or parry it.** The shriek is a real projectile that hits for no damage. A shield stops it, and mods that parry projectiles, such as Parry It!, send it back. Either way you stay clear-headed.
+- **They are quiet.** Like phantoms, they make no sound until they shriek, bite or get hurt.
 
 **Woozy** lasts 4 to 8 seconds and gives your view the weight and drag of the cinematic camera. Your own camera setting is not touched. Milk cures it.
 
@@ -82,7 +84,7 @@ insomniaDimensions = ["some_mod:some_dimension", "another_mod:*"]
 
 ## Building
 
-`./gradlew build` writes the jar to `build/libs`. `./gradlew runGroundTests runAirTests runPhathomTests` checks behavior on three test servers at once and records every move to `run/*-tests/flights`. `./gradlew runShots` flies a real client with an elytra and takes screenshots of what comes after it. `./gradlew runPhathomPoses runPhathomHunt` does the same in a cave.
+`./gradlew build` writes the jar to `build/libs`. `./gradlew runGroundTests runAirTests runPhathomTests runRulesTests` checks behavior on four test servers at once and records every move to `run/*-tests/flights`. `./gradlew runShots` flies a real client with an elytra and takes screenshots of what comes after it. `./gradlew runPhathomPoses runPhathomHunt` does the same in a cave.
 
 ## License
 

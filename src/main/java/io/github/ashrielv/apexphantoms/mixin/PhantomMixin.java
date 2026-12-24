@@ -65,7 +65,7 @@ abstract class PhantomMixin extends FlyingMob implements ApexPhantom {
         this.calculateEntityAnimation(false);
     }
 
-    /** The pose takes over vanilla's wing sounds and particles, which know nothing of roll. */
+    /** The pose takes over vanilla's wingtip particles, which know nothing of roll. Its wing sounds go, too: phantoms glide in silence. */
     @ModifyExpressionValue(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/Level;isClientSide:Z"))
     private boolean apex$noVanillaEffects(boolean client) {
         return false;

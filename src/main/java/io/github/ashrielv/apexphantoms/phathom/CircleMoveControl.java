@@ -13,4 +13,12 @@ final class CircleMoveControl extends MoveControl {
         this.strafe(forward, right);
         this.speedModifier = speed;
     }
+
+    /** Vanilla only ever stops the forward half of a circle. The sideways half would carry on into whatever comes next. */
+    @Override
+    public void tick() {
+        boolean circling = this.operation == Operation.STRAFE;
+        super.tick();
+        if (!circling) this.mob.setXxa(0);
+    }
 }

@@ -6,7 +6,6 @@ import io.github.ashrielv.apexphantoms.flight.Vectors;
 import io.github.ashrielv.apexphantoms.flight.Wings;
 import io.github.ashrielv.apexphantoms.network.PhantomFlightPayload;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.phys.Vec3;
@@ -62,7 +61,7 @@ public final class PhantomPose {
         if (this.live()) this.move(phantom);
         else this.wantedOrientation = FlightModel.orientation(phantom.getLookAngle(), Vectors.perpendicular(phantom.getLookAngle(), Vectors.UP));
         this.turn(phantom);
-        this.beat(phantom);
+        this.beat();
         if (!phantom.isInvisible()) this.trail(phantom);
         this.fresh = false;
     }
@@ -108,7 +107,7 @@ public final class PhantomPose {
         this.turn.lerp(new Vector3f(change.x, change.y, change.z).mul(sign), 0.4F);
     }
 
-    private void beat(Phantom phantom) {
+    private void beat() {
         this.lastFlap = this.flap;
         this.lastSweep = this.sweep;
         this.lastPhase = this.phase;
@@ -117,11 +116,6 @@ public final class PhantomPose {
         this.sweep += (this.wings.sweep - this.sweep) * 0.3F;
         this.kick *= 0.8F;
         this.phase += Phantom.FLAP_DEGREES_PER_TICK * Mth.DEG_TO_RAD * this.wings.flapSpeed;
-        boolean downstroke = Mth.cos(this.lastPhase) > 0 && Mth.cos(this.phase) <= 0;
-        if (downstroke && this.flap > 0.5F && !phantom.isSilent()) {
-            phantom.level().playLocalSound(phantom.getX(), phantom.getY(), phantom.getZ(), SoundEvents.PHANTOM_FLAP, phantom.getSoundSource(),
-                    0.95F + phantom.getRandom().nextFloat() * 0.05F, 0.95F + phantom.getRandom().nextFloat() * 0.05F, false);
-        }
     }
 
     /** Vanilla's wingtip dust, following the wingtips through any roll. */

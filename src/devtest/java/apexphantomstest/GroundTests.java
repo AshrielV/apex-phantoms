@@ -26,6 +26,7 @@ public final class GroundTests {
         Range range = new Range(helper, 0);
         ServerPlayer player = range.player(Vec3.ZERO);
         Phantom phantom = range.phantom(new Vec3(6, 27, -4));
+        Noise noise = new Noise(range.level);
         range.run("surprise_then_dives", 3500, () -> {
             player.setHealth(20);
             range.record(phantom, player);
@@ -51,6 +52,11 @@ public final class GroundTests {
                 if (now.state() == State.CIRCLE && before.state() == State.BREAK_AWAY) climbs++;
                 if (now.state() == State.BREAK_AWAY && before.state() != State.BREAK_AWAY && log.subList(Math.max(0, i - 3), i + 1).stream().anyMatch(s -> s.distance() < 3)) hits++;
             }
+            var heard = noise.stop();
+            int boosts = (int) log.stream().filter(Range.Sample::shriek).count();
+            Tests.LOG.info("GROUND heard {} in {} ticks, boosts {}", heard, log.size(), boosts);
+            helper.assertTrue(heard.keySet().stream().allMatch(Set.of("apex_phantoms:entity.phantom.shriek", "minecraft:entity.phantom.bite")::contains), "other noises: " + heard);
+            helper.assertTrue(heard.get("apex_phantoms:entity.phantom.shriek") == boosts, "shrieks without a boost");
             Tests.LOG.info("GROUND bombs {} dives {} hits {} climbs {} shapes {}", bombs, dives, hits, climbs, shapes);
             helper.assertTrue(bombs == 1, bombs + " dive bombs");
             helper.assertTrue(dives >= 6, "only " + dives + " dives");

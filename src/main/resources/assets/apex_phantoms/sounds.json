@@ -34,14 +34,5 @@
         "type": "event"
       }
     ]
-  },
-  "entity.phathom.leap": {
-    "subtitle": "subtitles.apex_phantoms.entity.phathom.leap",
-    "sounds": [
-      {
-        "name": "minecraft:entity.phantom.swoop",
-        "type": "event"
-      }
-    ]
   }
 }

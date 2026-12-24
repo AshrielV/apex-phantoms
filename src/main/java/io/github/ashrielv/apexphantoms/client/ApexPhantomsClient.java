@@ -3,6 +3,7 @@ package io.github.ashrielv.apexphantoms.client;
 import io.github.ashrielv.apexphantoms.ApexPhantoms;
 import io.github.ashrielv.apexphantoms.phathom.PhathomContent;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -20,6 +21,8 @@ public final class ApexPhantomsClient {
         modBus.addListener((RegisterParticleProvidersEvent event) -> event.registerSpriteSet(ApexPhantoms.SONIC_RING.get(), SonicRingParticle::provider));
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> event.registerLayerDefinition(PhathomModel.LAYER, PhathomModel::layer));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(PhathomContent.PHATHOM.get(), PhathomRenderer::new));
+        // All there is to see of a shriek are its rings.
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(PhathomContent.SHRIEK.get(), NoopRenderer::new));
         NeoForge.EVENT_BUS.addListener(ApexPhantomsClient::sway);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }

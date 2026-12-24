@@ -4,7 +4,6 @@ import io.github.ashrielv.apexphantoms.flight.Vectors;
 import io.github.ashrielv.apexphantoms.phathom.Phathom.Action;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -60,7 +59,6 @@ public final class PhathomBrain {
     private boolean pounce;
     private boolean bitten;
     private Vec3 aim = Vec3.ZERO;
-    private SonicShriek shriek;
 
     private int restLeft;
     private int leapWait;
@@ -101,7 +99,6 @@ public final class PhathomBrain {
     // ---- Every tick
 
     void tick() {
-        if (this.shriek != null && !this.shriek.tick()) this.shriek = null;
         this.threat = Math.max(0, this.threat - 0.01F);
         if (this.dodgeWait > 0) this.dodgeWait--;
         if (this.attackWait > 0) this.attackWait--;
@@ -447,7 +444,6 @@ public final class PhathomBrain {
         this.phathom.setOnGround(false);
         this.phathom.setDeltaMovement(this.leap.velocity());
         this.phathom.act(this.flip ? Action.FLIP : Action.LEAP, this.leap.ticks());
-        this.phathom.playSound(PhathomContent.LEAP_SOUND.get(), 0.7F, 0.9F + this.random().nextFloat() * 0.2F);
         if (!this.flip) this.turnTo(this.leap.velocity(), 360);
     }
 
@@ -488,7 +484,6 @@ public final class PhathomBrain {
         }
         this.phathom.hangFrom(surface);
         this.phathom.setLanding(surface);
-        this.phathom.playSound(SoundEvents.PHANTOM_FLAP, 0.6F, 0.7F + this.random().nextFloat() * 0.1F);
         this.finishLeap();
         this.phathom.setDeltaMovement(Vec3.ZERO);
         this.restLeft = this.mood == Mood.FIGHT ? this.random().nextInt(14, 40) : this.random().nextInt(30, 90);
@@ -564,7 +559,6 @@ public final class PhathomBrain {
         if (prey != null && tick < SWIPE_HIT) this.turnTo(prey.position().subtract(this.phathom.position()), 25);
         Vec3 forward = Vec3.directionFromRotation(0, this.phathom.getYRot());
         if (tick == SWIPE_LUNGE) {
-            this.phathom.playSound(PhathomContent.LEAP_SOUND.get(), 0.6F, 1.3F);
             double reach = prey == null ? 1 : Mth.clamp(prey.distanceTo(this.phathom) - 0.8, 0, 2);
             this.phathom.setDeltaMovement(this.phathom.getDeltaMovement().add(forward.scale(0.32 * reach)));
         }
@@ -592,7 +586,7 @@ public final class PhathomBrain {
         if (!this.phathom.hanging()) this.turnTo(this.aim, 30);
         if (tick == SHRIEK_FIRED && this.aim.lengthSqr() > 0) {
             this.phathom.playSound(PhathomContent.SHRIEK_SOUND.get(), 3, 0.95F + this.random().nextFloat() * 0.1F);
-            this.shriek = new SonicShriek(this.phathom, mouth.add(this.aim.scale(0.7)), this.aim);
+            this.phathom.level().addFreshEntity(new SonicShriek(this.phathom, mouth.add(this.aim.scale(0.7)), this.aim));
         }
         if (tick >= SHRIEK_LENGTH) this.phathom.act(Action.NONE, 0);
     }
