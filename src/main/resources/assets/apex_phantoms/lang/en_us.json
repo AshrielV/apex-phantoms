@@ -18,5 +18,20 @@
   "apex_phantoms.configuration.closingSpeed": "Closing speed",
   "apex_phantoms.configuration.closingSpeed.tooltip": "How much faster than a flying player phantoms try to fly, in blocks per second.",
   "apex_phantoms.configuration.strikeDistance": "Strike distance",
-  "apex_phantoms.configuration.strikeDistance.tooltip": "How close a phantom gets to a flying player before it boosts to strike."
+  "apex_phantoms.configuration.strikeDistance.tooltip": "How close a phantom gets to a flying player before it boosts to strike.",
+  "entity.apex_phantoms.phathom": "Phathom",
+  "item.apex_phantoms.phathom_spawn_egg": "Phathom Spawn Egg",
+  "effect.apex_phantoms.woozy": "Woozy",
+  "subtitles.apex_phantoms.entity.phathom.shriek": "Phathom shrieks",
+  "subtitles.apex_phantoms.entity.phathom.hurt": "Phathom hurts",
+  "subtitles.apex_phantoms.entity.phathom.death": "Phathom dies",
+  "subtitles.apex_phantoms.entity.phathom.leap": "Phathom leaps",
+  "apex_phantoms.configuration.phathoms": "Phathoms",
+  "apex_phantoms.configuration.phathoms.tooltip": "Whether phathoms come for sleepless players who are underground.",
+  "apex_phantoms.configuration.phathomsOnlyAtNight": "Phathoms only at night",
+  "apex_phantoms.configuration.phathomsOnlyAtNight.tooltip": "Whether they only come at night, like phantoms. Caves are always dark, so by default they do not care.",
+  "apex_phantoms.configuration.phathomDepth": "Phathom depth",
+  "apex_phantoms.configuration.phathomDepth.tooltip": "How many blocks below the surface a player has to be for phathoms to come.",
+  "apex_phantoms.configuration.mostPhathoms": "Most phathoms",
+  "apex_phantoms.configuration.mostPhathoms.tooltip": "No more phathoms come while there are this many around a player."
 }

@@ -7,5 +7,41 @@
         "type": "event"
       }
     ]
+  },
+  "entity.phathom.shriek": {
+    "subtitle": "subtitles.apex_phantoms.entity.phathom.shriek",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.phathom.hurt": {
+    "subtitle": "subtitles.apex_phantoms.entity.phathom.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.phathom.death": {
+    "subtitle": "subtitles.apex_phantoms.entity.phathom.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.phathom.leap": {
+    "subtitle": "subtitles.apex_phantoms.entity.phathom.leap",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.swoop",
+        "type": "event"
+      }
+    ]
   }
 }

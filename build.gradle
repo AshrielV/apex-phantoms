@@ -30,8 +30,8 @@ neoForge {
         configureEach {
             loadedMods = [mods.apex_phantoms]
         }
-        // ./gradlew runGroundTests runAirTests: checks behavior on two test servers side by side, then exits.
-        ['ground', 'air'].each { group ->
+        // ./gradlew runGroundTests runAirTests runPhathomTests: checks behavior on test servers side by side, then exits.
+        ['ground', 'air', 'phathom'].each { group ->
             create("${group}Tests") {
                 type = 'gameTestServer'
                 loadedMods = [mods.apex_phantoms, mods.apex_phantoms_devtest]
@@ -41,12 +41,15 @@ neoForge {
             }
         }
         // ./gradlew runShots: a real client takes off on an elytra, gets hunted, takes screenshots, then exits.
-        shots {
-            client()
-            loadedMods = [mods.apex_phantoms, mods.apex_phantoms_devtest]
-            systemProperty 'apex_phantoms.shots', 'true'
-            gameDirectory = file('run/shots')
-            jvmArgument '-Xmx1200M'
+        // ./gradlew runPhathomPoses runPhathomHunt: the same in a cave, with phathoms, in two clients side by side.
+        ['shots', 'phathomPoses', 'phathomHunt'].each { group ->
+            create(group) {
+                client()
+                loadedMods = [mods.apex_phantoms, mods.apex_phantoms_devtest]
+                systemProperty 'apex_phantoms.shots', group
+                gameDirectory = file("run/${group}")
+                jvmArgument '-Xmx1200M'
+            }
         }
     }
 }

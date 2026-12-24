@@ -3,6 +3,8 @@ package apexphantomstest;
 import com.mojang.authlib.GameProfile;
 import io.github.ashrielv.apexphantoms.ApexPhantom;
 import io.github.ashrielv.apexphantoms.ai.PhantomBrain;
+import io.github.ashrielv.apexphantoms.phathom.Phathom;
+import io.github.ashrielv.apexphantoms.phathom.PhathomContent;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -11,6 +13,7 @@ import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
@@ -51,7 +54,7 @@ final class Range {
     final Vec3 origin;
     final List<Sample> samples = new ArrayList<>();
     private final List<ServerPlayer> players = new ArrayList<>();
-    private final List<Phantom> phantoms = new ArrayList<>();
+    private final List<Entity> phantoms = new ArrayList<>();
     private final List<BlockPos> built = new ArrayList<>();
     private final int fromChunkX, toChunkX, fromChunkZ, toChunkZ;
     private boolean wasBoosting;
@@ -113,6 +116,20 @@ final class Range {
         return phantom;
     }
 
+    Phathom phathom(Vec3 offset) {
+        Phathom phathom = PhathomContent.PHATHOM.get().create(this.level);
+        phathom.moveTo(this.origin.add(offset));
+        phathom.finalizeSpawn(this.level, this.level.getCurrentDifficultyAt(phathom.blockPosition()), MobSpawnType.NATURAL, null);
+        this.level.addFreshEntity(phathom);
+        this.phantoms.add(phathom);
+        return phathom;
+    }
+
+    /** Blocks to take away again afterwards. */
+    void own(List<BlockPos> blocks) {
+        this.built.addAll(blocks);
+    }
+
     static PhantomBrain brain(Phantom phantom) {
         return ((ApexPhantom) phantom).apex$brain();
     }
@@ -151,7 +168,7 @@ final class Range {
 
     /** Leaves nothing behind for the next test to trip over. */
     void clear() {
-        this.phantoms.forEach(Phantom::discard);
+        this.phantoms.forEach(Entity::discard);
         this.players.forEach(player -> this.level.getServer().getPlayerList().remove(player));
         this.built.forEach(pos -> this.level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3));
         for (int x = this.fromChunkX; x <= this.toChunkX; x++) for (int z = this.fromChunkZ; z <= this.toChunkZ; z++) this.level.setChunkForced(x, z, false);
@@ -178,7 +195,7 @@ final class Range {
 
     private void finish(String name, boolean[] done) {
         done[0] = true;
-        this.save(name);
+        if (!this.samples.isEmpty()) this.save(name);
         this.clear();
     }
 }

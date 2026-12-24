@@ -28,7 +28,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import java.util.Locale;
 
 /**
- * With -Dapex_phantoms.shots=true: a real client flies a real elytra over a flat world with a phantom after it, looks back at it,
+ * With -Dapex_phantoms.shots=shots: a real client flies a real elytra over a flat world with a phantom after it, looks back at it,
  * takes screenshots and logs both ends of the connection every tick. Then it stands on the ground and gets dive bombed.
  */
 @Mod(value = "apex_phantoms_devtest", dist = Dist.CLIENT)
@@ -46,7 +46,7 @@ public final class Shots {
     private int shots;
 
     public Shots() {
-        if (!Boolean.getBoolean("apex_phantoms.shots")) return;
+        if (PhathomShots.start() || !"shots".equals(System.getProperty("apex_phantoms.shots"))) return;
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> this.tick());
         NeoForge.EVENT_BUS.addListener(this::aimCamera);
     }
@@ -164,7 +164,7 @@ public final class Shots {
                 seen.position().distanceTo(real.position()), MC.player.getY(), MC.player.getHealth()));
     }
 
-    private static void createWorld() {
+    static void createWorld() {
         MC.createWorldOpenFlows().createFreshLevel("shots", new LevelSettings("shots", GameType.CREATIVE, false, Difficulty.NORMAL,
                         true, new GameRules(), WorldDataConfiguration.DEFAULT), new WorldOptions(1L, false, false),
                 access -> access.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), MC.screen);

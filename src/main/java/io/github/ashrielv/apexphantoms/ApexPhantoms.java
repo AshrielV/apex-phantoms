@@ -2,6 +2,7 @@ package io.github.ashrielv.apexphantoms;
 
 import io.github.ashrielv.apexphantoms.flight.PlayerFlight;
 import io.github.ashrielv.apexphantoms.network.PhantomFlightPayload;
+import io.github.ashrielv.apexphantoms.phathom.PhathomContent;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +31,7 @@ public final class ApexPhantoms {
     public ApexPhantoms(IEventBus modBus, ModContainer container) {
         SOUNDS.register(modBus);
         PARTICLES.register(modBus);
+        PhathomContent.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         modBus.addListener((RegisterPayloadHandlersEvent event) ->
                 event.registrar("1").playToClient(PhantomFlightPayload.TYPE, PhantomFlightPayload.CODEC, PhantomFlightPayload::handle));

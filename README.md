@@ -1,12 +1,12 @@
 # Apex Phantoms
 
-Phantoms that really fly. They glide on elytra physics, bank and roll through any attitude, dive bomb whoever they spot, and hunt down anyone who takes to the air.
+Phantoms that really fly. They glide on elytra physics, bank and roll through any attitude, dive bomb whoever they spot, and hunt down anyone who takes to the air. And hiding underground no longer helps the sleepless: that is where the phathoms are.
 
 ![A phantom boosting through its own sonic rings](docs/boost.png)
 
 Requires Minecraft 1.21.1 and NeoForge 21.1.150 or newer, on both the client and the server. There are no other dependencies.
 
-It changes the vanilla phantom instead of adding a new mob, so spawning, drops, health, damage and data packs all work as before. Textures from resource packs still apply.
+It changes the vanilla phantom instead of replacing it, so spawning, drops, health, damage and data packs all work as before. Textures from resource packs still apply.
 
 ## Flight
 
@@ -34,6 +34,22 @@ In the last few blocks of a dive it is too fast to turn with you, so sidesteppin
 - Within 10 blocks it boosts into a strike. A hit folds your wings, and pressing jump opens them again. Then it peels off and lines up for another one.
 - You are safe from the chase once you land. You are then a player on the ground, being circled by a phantom.
 
+## The Phathom
+
+![A phathom on the floor, shrieking from a wall, hanging on a wall and under a ceiling](docs/phathom.png)
+
+Phathoms stand in for phantoms when you are underground: no daylight, and at least 16 blocks below the surface. They come for the same reason, too many nights without sleep, with the same odds and in the same numbers. They have a phantom's health, damage and drops, and their damage scales with difficulty the same way. They appear in the dark, out of sight, and always in a cave that connects to where you are. Since caves are always dark, they do not wait for the night.
+
+- **They leap.** Up to 26 blocks at a time, from floor to wall to ceiling, and they hang on wherever they land.
+- **They stalk.** At first a phathom keeps to the walls above you and only watches, for up to 35 seconds. Look straight at it for a moment, or hit it, and the hunt is on.
+- **They fight like it is a dance.** They circle just out of reach, rush in to claw at you, or crouch and pounce from a wall. A pounce goes where you were heading, so change direction.
+- **They dodge.** Come too close and they flip over backwards, out of reach.
+- **They shriek at you.** It uses the phantom's voice, but it is an attack: a line of sonic rings that does no damage and leaves you **Woozy**. It goes still for a moment first, and that is your cue: standing around or strolling on usually gets you hit, a sprint to the side usually saves you. Walls stop it.
+
+**Woozy** lasts 4 to 8 seconds and gives your view the weight and drag of the cinematic camera. Your own camera setting is not touched. Milk cures it.
+
+Cats keep phathoms from attacking, daylight burns them, and there is a spawn egg.
+
 ## Configuration
 
 `config/apex_phantoms-common.toml`, or the Mods screen. The server's values count.
@@ -48,10 +64,14 @@ In the last few blocks of a dive it is too fast to turn with you, so sidesteppin
 | `maxGlideSpeed` | 80 | The fastest a phantom can fly, in blocks per second. An elytra with rockets reaches about 33 |
 | `closingSpeed` | 3 | How much faster than a flying player they fly, in blocks per second |
 | `strikeDistance` | 10 | How close they get to a flying player before the strike |
+| `phathoms` | true | Whether phathoms come for the sleepless underground |
+| `phathomsOnlyAtNight` | false | Whether they wait for the night, like phantoms |
+| `phathomDepth` | 16 | How many blocks below the surface you have to be |
+| `mostPhathoms` | 4 | No more come while there are this many around you |
 
 ## Building
 
-`./gradlew build` writes the jar to `build/libs`. `./gradlew runGroundTests runAirTests` checks behavior on two test servers at once and records every flight to `run/*-tests/flights`. `./gradlew runShots` flies a real client with an elytra and takes screenshots of what comes after it.
+`./gradlew build` writes the jar to `build/libs`. `./gradlew runGroundTests runAirTests runPhathomTests` checks behavior on three test servers at once and records every move to `run/*-tests/flights`. `./gradlew runShots` flies a real client with an elytra and takes screenshots of what comes after it. `./gradlew runPhathomPoses runPhathomHunt` does the same in a cave.
 
 ## License
 

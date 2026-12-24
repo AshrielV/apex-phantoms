@@ -8,3 +8,5 @@ First version for NeoForge 1.21.1.
 - Shrieks are boosts, with sonic rings along the flight path.
 - Scanning, a boosted surprise dive bomb, and two kinds of silent dive.
 - Phantoms chase flying players, match their speed, answer any kind of boost, and fold their wings on a hit.
+- The Phathom, a phantom that walks on its split wings, takes over when the sleepless are underground. It leaps, hangs from walls and ceilings, stalks, pounces and dodges.
+- Woozy, a new effect that turns on the cinematic camera for 4 to 8 seconds. A phathom's shriek causes it.
