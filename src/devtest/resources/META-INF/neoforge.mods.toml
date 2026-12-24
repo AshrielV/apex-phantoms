@@ -1,0 +1,9 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "apex_phantoms_devtest"
+version = "1"
+displayName = "Apex Phantoms tests"
+description = "Game tests and flight recorder, not for release"

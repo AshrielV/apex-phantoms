@@ -1,0 +1,11 @@
+{
+  "entity.phantom.shriek": {
+    "subtitle": "subtitles.apex_phantoms.entity.phantom.shriek",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.ambient",
+        "type": "event"
+      }
+    ]
+  }
+}

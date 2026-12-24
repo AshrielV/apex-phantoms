@@ -1,0 +1,22 @@
+{
+  "subtitles.apex_phantoms.entity.phantom.shriek": "Phantom shrieks",
+  "apex_phantoms.configuration.title": "Apex Phantoms",
+  "apex_phantoms.configuration.section.apex.phantoms.common.toml": "Apex Phantoms",
+  "apex_phantoms.configuration.section.apex.phantoms.common.toml.title": "Apex Phantoms",
+  "apex_phantoms.configuration.circleHeight": "Circling height",
+  "apex_phantoms.configuration.circleHeight.tooltip": "How many blocks above a player phantoms circle.",
+  "apex_phantoms.configuration.groundSightMargin": "Extra sight on the ground",
+  "apex_phantoms.configuration.groundSightMargin.tooltip": "How much further than their circling height phantoms can spot a player on the ground.",
+  "apex_phantoms.configuration.airSightRange": "Sight in the air",
+  "apex_phantoms.configuration.airSightRange.tooltip": "How far phantoms can spot a flying player.",
+  "apex_phantoms.configuration.secondsBetweenAttacks": "Seconds between attacks",
+  "apex_phantoms.configuration.secondsBetweenAttacks.tooltip": "How long phantoms circle between dives, on average.",
+  "apex_phantoms.configuration.groundBoostSpeed": "Boost speed near the ground",
+  "apex_phantoms.configuration.groundBoostSpeed.tooltip": "Blocks per second a shriek reaches around players on the ground.",
+  "apex_phantoms.configuration.maxGlideSpeed": "Top speed",
+  "apex_phantoms.configuration.maxGlideSpeed.tooltip": "The fastest a phantom can ever fly, in blocks per second. An elytra with rockets reaches about 33.",
+  "apex_phantoms.configuration.closingSpeed": "Closing speed",
+  "apex_phantoms.configuration.closingSpeed.tooltip": "How much faster than a flying player phantoms try to fly, in blocks per second.",
+  "apex_phantoms.configuration.strikeDistance": "Strike distance",
+  "apex_phantoms.configuration.strikeDistance.tooltip": "How close a phantom gets to a flying player before it boosts to strike."
+}

@@ -1,0 +1,72 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = 'io.github.ashrielv.apexphantoms'
+base.archivesName = "apex-phantoms-neoforge-${minecraft_version}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    // Game tests and the in-game flight recorder. Never part of the released jar.
+    devtest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
+neoForge {
+    version = neoforge_version
+
+    mods {
+        apex_phantoms { sourceSet sourceSets.main }
+        apex_phantoms_devtest { sourceSet sourceSets.devtest }
+    }
+
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        configureEach {
+            loadedMods = [mods.apex_phantoms]
+        }
+        // ./gradlew runGroundTests runAirTests: checks behavior on two test servers side by side, then exits.
+        ['ground', 'air'].each { group ->
+            create("${group}Tests") {
+                type = 'gameTestServer'
+                loadedMods = [mods.apex_phantoms, mods.apex_phantoms_devtest]
+                systemProperty 'neoforge.enabledGameTestNamespaces', "apex_phantoms_${group}"
+                gameDirectory = file("run/${group}-tests")
+                jvmArgument '-Xmx512M'
+            }
+        }
+        // ./gradlew runShots: a real client takes off on an elytra, gets hunted, takes screenshots, then exits.
+        shots {
+            client()
+            loadedMods = [mods.apex_phantoms, mods.apex_phantoms_devtest]
+            systemProperty 'apex_phantoms.shots', 'true'
+            gameDirectory = file('run/shots')
+            jvmArgument '-Xmx1200M'
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.named('processResources', ProcessResources) {
+    def props = ['mod_id', 'mod_name', 'mod_version', 'mod_license', 'mod_authors', 'mod_url', 'mod_description']
+            .collectEntries { [(it): project.property(it)] }
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.named('jar', Jar) {
+    def licenseName = "LICENSE_${mod_id}"
+    from('LICENSE') { rename { licenseName } }
+    manifest.attributes('Implementation-Version': mod_version)
+}
